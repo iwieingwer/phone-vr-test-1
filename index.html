@@ -193,6 +193,53 @@ h1{margin-bottom:24px}
  .mode .tile{height:28px;width:28px}
  h1{display:none}
 }
+#modes .mode small{line-height:1.2}
+#gardenUI{position:absolute;inset:0;pointer-events:none;color:white;text-align:center}
+#gardenUI button{pointer-events:auto}
+#gardenTop,#gardenBar{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 14px;background:#12142ee8;border:1px solid #fff3;border-radius:20px;backdrop-filter:blur(12px);white-space:nowrap;box-shadow:0 6px 32px #0003}
+#gardenTop{top:max(12px,env(safe-area-inset-top));font-size:14px;min-height:44px}
+#gardenTop strong{color:#b3f1db}
+#gardenTop span{font-variant-numeric:tabular-nums;color:#e3ddff}
+#gardenBar{bottom:max(15px,env(safe-area-inset-bottom));padding:8px;gap:6px}
+#gardenBar button{padding:0 16px;font-size:15px;height:46px;font-weight:bold}
+#gardenBar button:disabled{cursor:default}
+#gardenBar .primary{width:auto;min-width:134px}
+#plantTip{position:absolute;bottom:max(90px,calc(env(safe-area-inset-bottom) + 77px));left:50%;transform:translateX(-50%);font-size:14px;line-height:1.3;background:#101127dd;padding:7px 14px;border-radius:14px;max-width:90%;width:max-content}
+#gardenAim{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border:2px solid white;box-shadow:0 0 3px #000,inset 0 0 3px #000;border-radius:50%}
+#viewer.gardening #controls button:not(#exit){display:none}
+#viewer.gardening #controls{opacity:1}
+#place:disabled{opacity:.5}
+@media(max-height:850px) and (orientation:landscape){
+ main{margin:10px 0}
+ .mode{padding:10px 14px;margin-bottom:9px}
+ h1{margin-bottom:15px}
+}
+@media(orientation:portrait),(max-width:620px){
+ .mode{padding:9px 12px;margin-bottom:8px}
+ .mode strong{font-size:17px}
+ .mode small{font-size:12px}
+ #gardenTop{left:auto;right:4vw;transform:none;font-size:13px;gap:8px}
+ #gardenBar button{padding:0 12px}
+}
+@media(max-height:605px) and (orientation:landscape){
+ main{width:min(440px,51vw);margin:4px 0}
+ #modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+ #modes .mode{padding:2.4vh 8px;gap:7px;margin:0}
+ #modes .mode small,#modes .mode i{display:none}
+ #modes .mode strong{font-size:clamp(12px,1.8vw,16px)}
+ #modes .mode .tile{width:28px;height:30px}
+ #modes .tile svg{width:19px}
+ #choices{gap:8px}
+ #choices label{height:36px}
+ #plantTip{bottom:76px;font-size:12px}
+ #gardenBar{bottom:8px;padding:5px}
+ #gardenTop{top:8px;padding:5px 12px;min-height:36px}
+}
+@media(max-width:720px) and (orientation:landscape){
+ #choices label svg{display:none}#choices select{padding-left:12px}
+ #modes .mode{padding-inline:6px}
+ #modes .mode .tile{width:20px;background:none}
+}
 </style>
 </head>
 <body>
@@ -217,13 +264,16 @@ h1{margin-bottom:24px}
 <label><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M11 18h2"/></svg><select id="device" aria-label="Device preset"><option value="p6">Pixel 6a</option><option value="p8">Pixel 8a</option><option value="eco">Low power</option></select></label>
 <label><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="place" aria-label="Virtual world"><option value="dome">Observatory</option><option value="lake">Alpine lake</option></select></label>
 </div>
+<div id="modes">
 <button class="mode" id="room" aria-pressed="true"><span class="tile"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m8 0h5v-5M12 6l5.5 3v6L12 18l-5.5-3V9zm-5.5 3 5.5 3 5.5-3M12 12v6"/></svg></span><span><strong>Room tracking</strong><small>Camera + motion · WebXR</small></span><i></i></button>
+<button class="mode" id="garden" aria-pressed="false"><span class="tile"><svg viewBox="0 0 24 24"><path d="M12 21v-6Q12 4 22 4q0 10-10 10M12 18Q2 18 2 9q9 0 10 9M6 21h12"/></svg></span><span><strong>Garden trail</strong><small>Plant floor markers · handheld AR</small></span><i></i></button>
 <button class="mode" id="camera" aria-pressed="false"><span class="tile"><svg viewBox="0 0 24 24"><path d="M3.7 6.5h3l1.8-3h7l1.8 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H3.7a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg></span><span><strong>Passthrough</strong><small>See your surroundings in VR</small></span><i></i></button>
 <button class="mode" id="world" aria-pressed="false"><span class="tile"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm-9 5 9 5 9-5m-9 5v10"/></svg></span><span><strong>Motion only</strong><small>Head rotation · optional steps</small></span><i></i></button>
+</div>
 <button class="primary" id="start"><svg viewBox="0 0 26 24"><path d="M6 5h14q3 0 3.5 3l1 8q.2 3-3 3h-4q-1.3 0-2.3-1.6l-.6-1a1.9 1.9 0 0 0-3.2 0l-.6 1Q9.8 19 8.5 19h-4q-3.2 0-3-3l1-8Q3 5 6 5Z"/><circle cx="8" cy="12" r="1.7"/><circle cx="18" cy="12" r="1.7"/></svg><span>Start VR</span></button>
 </main>
 <footer><button class="status" id="capabilities" aria-label="Check browser capabilities"><span id="gpu">WebGL</span><span id="cam">Camera</span><span id="imu">Motion</span></button>
-<button class="glass" id="preview"><svg><use href="#expand"/></svg>Preview world</button></footer>
+<button class="glass" id="preview"><svg><use href="#expand"/></svg><span>Preview world</span></button></footer>
 </section>
 <div id="viewer" hidden>
 <div id="trackingState" role="status" hidden><span></span><span aria-hidden="true"></span></div><div id="controls">
@@ -232,11 +282,21 @@ h1{margin-bottom:24px}
 <button class="round" id="center" aria-label="Reset position and view" title="Reset position and view"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg></button>
 <button class="round config" aria-label="Settings" title="Settings"><svg><use href="#gear"/></svg></button>
 </div>
+<div id="gardenUI" hidden>
+ <div id="gardenTop"><strong id="gardenTitle">Garden trail</strong><span id="plantCount"></span></div>
+ <div id="gardenAim"></div><div id="plantTip" role="status"></div>
+ <div id="gardenBar">
+  <button id="undoPlant">Undo</button>
+  <button id="plant" class="primary">Plant here</button>
+  <button id="clearPlants">Clear</button>
+ </div>
+</div>
 <div class="stat" hidden></div><div class="stat" hidden></div><div id="hint" role="status" hidden></div>
 </div>
 <dialog id="guide">
 <div class="row"><h2>Quick guide</h2><button class="round close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
 <p>Choose a mode, tap Start VR and allow the requested access. Turn your phone sideways and align the divider with the center of the viewer. Stay seated for the first test. Stop if uncomfortable.</p>
+<h3>Garden trail · handheld only</h3><p>Keep the room visible. Aim at a clear, textured floor. Check the first ring is on the floor, then tap Plant here. Each flower marks a point. Stay on one level. A path connects your taps and cannot detect obstacles. Exiting clears your trail. Try Preview trail to practice in the virtual world.</p>
 <h3>Passthrough</h3><p>Both eyes see the same rear camera. Expect a flat, offset view with some lag. Keep the lens clear. Use a door frame to tune eye spacing, zoom and distortion with the gear button. Camera frames stay on your device.</p>
 <h3>Room tracking</h3><p>Choose your device and world. Start in landscape with the phone in your hands. Allow AR access and slowly scan a well-lit, detailed area. When tracking starts, try a small sideways shift. The crosshair sets a new origin. Turn on readings in Settings to see measured offsets. Stop if tracking drops. The scene hides obstacles and has no safety boundary.</p>
 <h3>Motion only</h3><p>Look around, or drag to turn. A gentle up-and-down motion simulates a step forward. This is an estimate, so stay in place. Use the crosshair to reset. On desktop use WASD or arrow keys to move.</p>
@@ -250,6 +310,7 @@ h1{margin-bottom:24px}
 <div class="row"><h2>Settings</h2><button class="round close" aria-label="Close"><svg><use href="#close"/></svg></button></div>
 <p id="profileInfo"></p><div id="sliders"></div>
 <label><input id="steps" type="checkbox">Simulate steps in Motion only</label>
+<label><input id="radiusReminder" type="checkbox">Remind me beyond 1.5 m from start</label>
 <label><input id="stats" type="checkbox">Show FPS and sensor readings</label>
 <div class="row"><button id="reset">Reset defaults</button><button class="glass close">Done</button></div>
 </dialog>
@@ -637,6 +698,7 @@ function buffer(data){
  let b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return {b,count:data.length/6}
 }
 function setupGL(){
+ botany=null;
  gl=canvas.getContext('webgl',{alpha:true,antialias:true,preserveDrawingBuffer:false});
  if(!gl)throw Error('WebGL unavailable');
  const quadVS=`attribute vec2 pos;varying vec2 uv;
@@ -793,12 +855,12 @@ const ranges=[
  ['height','Vertical offset',-20,20,.5,0,'%']
 ];
 const profiles={
- p6:{name:'Pixel 6a',fps:60,width:1920,xrScale:.8,video:1280,rate:60},
- p8:{name:'Pixel 8a',fps:120,width:2400,xrScale:1,video:1280,rate:60},
+ p6:{name:'Pixel 6a',lens:{k1:.11,k2:0,zoom:.70},fps:60,width:1920,xrScale:.8,video:1280,rate:60},
+ p8:{name:'Pixel 8a',lens:{k1:.1,k2:0,zoom:1},fps:120,width:2400,xrScale:1,video:1280,rate:60},
  eco:{name:'Low power',fps:30,width:1440,xrScale:.6,video:960,rate:30}
 };
 let profile=profiles.p6,observatory=true;
-const defaults={steps:false,stats:false},prefs={};
+const defaults={steps:false,stats:false,radiusReminder:true},prefs={};
 for(const [id,title,lo,hi,step,value,unit] of ranges){
  defaults[id]=value;
  const label=document.createElement('label');
@@ -807,10 +869,15 @@ for(const [id,title,lo,hi,step,value,unit] of ranges){
 }
 function loadProfile(){
  profile=profiles[$('device').value];observatory=$('place').value==='dome';
- Object.assign(prefs,defaults);
+ Object.assign(prefs,defaults,profile.lens);
  try{
-  const saved=JSON.parse(localStorage.getItem('parallax-v2-'+$('device').value) || localStorage.getItem('parallax-v1'));
-  for(let k in defaults)if(typeof saved?.[k]===typeof defaults[k])prefs[k]=saved[k];
+  const id=$('device').value,current=localStorage.getItem('parallax-v3-'+id);
+  const saved=JSON.parse(current || localStorage.getItem('parallax-v2-'+id) || localStorage.getItem('parallax-v1'));
+  for(const k in defaults){
+   // Migrate only the three optics values Xaver measured. Keep other preferences.
+   if(!current&&Object.hasOwn(profile.lens||{},k))continue;
+   if(typeof saved?.[k]===typeof defaults[k])prefs[k]=saved[k]
+  }
  }catch{}
  $('profileInfo').textContent=profile.name+' · '+profile.width+' px max · '+profile.fps+' fps outside XR · '+Math.round(profile.xrScale*100)+'% XR scale';
  controlsSync()
@@ -829,10 +896,10 @@ function controlsSync(){
   prefs[id]=clamp(prefs[id],lo,hi);
   $(id).value=prefs[id];$(id+'Val').value=prefs[id].toFixed(step===.5?1:2)+unit
  }
- for(let id of ['steps','stats'])$(id).checked=prefs[id];
+ for(let id of ['steps','stats','radiusReminder'])$(id).checked=prefs[id];
  if(!prefs.steps)travel=0;
  try{
-  localStorage.setItem('parallax-v2-'+$('device').value,JSON.stringify(prefs));
+  localStorage.setItem('parallax-v3-'+$('device').value,JSON.stringify(prefs));
   localStorage.setItem('parallax-profile',$('device').value);
   localStorage.setItem('parallax-place',$('place').value)
  }catch{}
@@ -841,7 +908,7 @@ $('settings').oninput=e=>{
  const el=e.target;prefs[el.id]=el.type==='checkbox'?el.checked:el.valueAsNumber;controlsSync();
  if(el.id==='stats'&&prefs.stats&&mode==='camera')sensors(serial)
 };
-$('reset').onclick=()=>{Object.assign(prefs,defaults);controlsSync()};
+$('reset').onclick=()=>{Object.assign(prefs,defaults,profile.lens);controlsSync()};
 for(const d of document.querySelectorAll('dialog')){
  d.onclick=e=>{if(e.target===d&&!(e.clientX>=d.offsetLeft&&e.clientX<=d.offsetLeft+d.offsetWidth&&e.clientY>=d.offsetTop&&e.clientY<=d.offsetTop+d.offsetHeight))d.close()};
  d.onclose=()=>{if(mode)reveal()}
@@ -869,7 +936,7 @@ let accel=null,lastStep=0,travel=0,armed=true,stepCount=0;
 const keys=new Set(),stats=[...document.querySelectorAll('.stat')];
 function reveal(){
  $('controls').classList.remove('quiet');clearTimeout(quietTimer);
- if(mode!=='preview')quietTimer=setTimeout(()=>$('controls').classList.add('quiet'),3200)
+ if(!garden&&mode!=='preview')quietTimer=setTimeout(()=>$('controls').classList.add('quiet'),3200)
 }
 function hint(text,timeout=4200){
  clearTimeout(hintTimer);$('hint').textContent=text;$('hint').hidden=false;
@@ -939,7 +1006,8 @@ canvas.onlostpointercapture=()=>pointer=null;
 window.onkeydown=e=>{
  if(!mode||$('settings').open)return;
  if(e.key==='Escape'){stop();return}
- if(e.key.toLowerCase()==='r')resetPose();
+ if(garden&&e.key===' '){e.preventDefault();if(!e.repeat)$('plant').click();return}
+ if(!garden&&e.key.toLowerCase()==='r')resetPose();
  keys.add(e.key.toLowerCase())
 };
 window.onkeyup=e=>keys.delete(e.key.toLowerCase());
@@ -1009,6 +1077,262 @@ async function fullscreen(id){
  try{await screen.orientation.lock('landscape')}catch{}
  if(id===serial&&innerHeight>innerWidth)hint('Rotate your phone to landscape.')
 }
+// Garden trail uses one see-through handheld view. No stereo distortion here.
+// All positions are in metres in this session's local reference space.
+let garden=null,botany=null;
+function prepareFlowers(){
+ if(botany)return;
+ const shader=program(`attribute vec3 pos,color;
+  uniform mat4 projection,view;
+  uniform vec3 origin,scale;
+  uniform float turn;
+  varying vec3 tint;
+  void main(){
+   vec3 p=pos*scale;
+   float s=sin(turn),c=cos(turn);
+   vec3 v=vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);
+   gl_Position=projection*view*vec4(v+origin,1.);
+   tint=color;
+  }`,`varying vec3 tint;void main(){gl_FragColor=vec4(tint,1.);}`,
+  'projection view origin scale turn');
+ let verts=[];
+ const take=()=>{const result=buffer(verts);verts=[];return result};
+ function tri(a,b,c,k,v=1){
+  const rgb=[16,8,0].map(shift=>((k>>shift)&255)*v/255);
+  verts.push(...a,...rgb,...b,...rgb,...c,...rgb)
+ }
+ const radial=(x,y,z,a,r)=>[x+sin(a)*r,y,z+cos(a)*r];
+ function ring(r,w,k,y=.012){
+  for(let i=0;i<48;i++){
+   const p=(j,d)=>radial(0,y,0,j*TAU/48,d);
+   tri(p(i,r),p(i+1,r),p(i,r+w),k);
+   tri(p(i,r+w),p(i+1,r),p(i+1,r+w),k)
+  }
+ }
+ function ball(x,y,z,r,k,h=r){
+  const p=(i,j)=>radial(x,y+sin(j*PI/6)*h,z,i*TAU/12,r*cos(j*PI/6));
+  for(let i=0;i<12;i++)for(let j=-3;j<3;j++){
+   const light=.88+.16*sin(j*PI/6)+.12*cos(i*.52);
+   tri(p(i,j),p(i+1,j),p(i+1,j+1),k,light);
+   tri(p(i,j),p(i,j+1),p(i+1,j+1),k,light)
+  }
+ }
+ function petal(y,a,len,width,rise,k){
+  const start=[0,y,0],tip=radial(0,y+rise,0,a,len);
+  const mid=radial(0,y+rise*.6+.012,0,a,len*.55);
+  const u=radial(0,y+rise*.28,0,a,len*.57);
+  for(const sign of [-1,1]){
+   const edge=radial(...u,a+sign*PI/2,width);
+   tri(start,edge,mid,k,sign===1?.73:.87);
+   tri(edge,mid,tip,k,sign===1?.94:1.13)
+  }
+ }
+ const flowers=[];
+ for(const [outer,inner,n] of [[0xff5089,0xffab8f,9],[0x8e66ff,0xd3acff,7],[0xff9425,0xffde55,12],[0x34dcce,0xbdffdf,8]]){
+  for(let j=0;j<7;j++){
+   const a=j*TAU/7,b=(j+1)*TAU/7;
+   const p=(h,t)=>radial(0,h,0,t,.009);
+   tri(p(0,a),p(0,b),p(.32,a),0x198465);
+   tri(p(.32,a),p(0,b),p(.32,b),0x50c47b);
+   petal(.025+j*.028,j*2.39,.17-j*.009,.046,.078,j%2?0x34c08d:0x8de26b)
+  }
+  for(let j=0;j<n;j++){
+   petal(.31,j*TAU/n,.126,.041,.046,outer);
+   petal(.32,(j+.5)*TAU/n,.083,.027,.059,inner)
+  }
+  ball(0,.35,0,.042,0xffcf53,.033);
+  for(let i=0;i<8;i++)ball(...radial(0,.374,0,i*TAU/8,.026),.006,0xfff3a5);
+  flowers.push(take())
+ }
+ ring(.125,.022,0x263344);ring(.13,.01,0x97ffdd,.013);
+ const base=take();
+ ring(.116,.018,0x083b36);ring(.12,.011,0x8affcc,.013);
+ ring(.035,.007,0xffffff);
+ for(let i=0;i<4;i++)ball(...radial(0,.014,0,i*PI/2,.154),.012,0xfff5ba);
+ const cursor=take();
+ // Each segment is a local unit strip along +Z with an arrow at its midpoint.
+ for(let i=0;i<12;i++){
+  const z=i/12;
+  if(i===5||i===6)continue;
+  for(let [w,y,k] of [[.018,.007,0x29233e],[.011,.009,0xffde88]]){
+   tri([-w,y,z],[w,y,z],[w,y,z+.055],k);
+   tri([-w,y,z],[-w,y,z+.055],[w,y,z+.055],k)
+  }
+ }
+ tri([-.052,.012,.43],[.052,.012,.43],[0,.012,.58],0xffefa9);
+ botany={shader,flowers,base,cursor,link:take()}
+}
+function drawTrail(g,t,projection,view){
+ const {shader:s,flowers,base,cursor,link}=botany;
+ gl.useProgram(s.id);gl.enable(gl.DEPTH_TEST);gl.enableVertexAttribArray(1);
+ gl.uniformMatrix4fv(s.projection,false,projection);gl.uniformMatrix4fv(s.view,false,view);
+ function draw(obj,p,angle=0,x=1,y=x,z=x){
+  gl.uniform3f(s.origin,p.x,p.y,p.z);gl.uniform3f(s.scale,x,y,z);gl.uniform1f(s.turn,angle);
+  gl.bindBuffer(gl.ARRAY_BUFFER,obj.b);
+  gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+  gl.drawArrays(gl.TRIANGLES,0,obj.count)
+ }
+ g.points.forEach((p,i)=>{
+  if(i){
+   const prev=g.points[i-1];
+   draw(link,prev,atan2(p.x-prev.x,p.z-prev.z),1,1,p.length)
+  }
+  draw(base,p);
+  const age=clamp((t-p.time)/850,0,1),grow=1-(1-age)**3;
+  const h=grow*(1+.08*sin(age*PI*3)+.12*sin(i*8));
+  draw(flowers[i%4],p,i*2.39+.05*sin(t*.002+i),grow,h,grow)
+ });
+ if(g.target)draw(cursor,g.target,t*.0007,1+.045*sin(t*.005));
+ gl.disableVertexAttribArray(1);gl.disable(gl.DEPTH_TEST)
+}
+function trailTip(text){
+ if($('plantTip').textContent!==text)$('plantTip').textContent=text
+}
+function refreshTrail(g){
+ const n=g.points.length,length=g.points.reduce((sum,p)=>sum+p.length,0);
+ $('plantCount').textContent=n+(n===1?' flower':' flowers')+' · '+length.toFixed(2)+' m';
+ $('undoPlant').disabled=$('clearPlants').disabled=!n;
+ $('clearPlants').textContent='Clear';g.clearUntil=0;
+ g.target=null;g.streak=0;g.last=null;$('plant').disabled=true
+}
+function trailCandidate(g,p,reason){
+ const first=g.points[0],last=g.points.at(-1);
+ g.target=null;
+ if(p&&first&&abs(p.y-first.y)>.09){reason='Different height · aim at the original floor';p=null}
+ if(p&&last){
+  const d=hypot(last.x-p.x,last.z-p.z);
+  if(d<.32){reason='Aim at least 32 cm from the last flower';p=null}
+  else if(d>2){reason='Keep the next flower within 2 m';p=null}
+ }
+ if(g.points.length>=48){reason='Trail full · undo or clear to start again';p=null}
+ if(p){
+  const prev=g.last;
+  g.streak=prev&&hypot(prev.x-p.x,prev.y-p.y,prev.z-p.z)<.055?g.streak+1:1;
+  if(g.practice||g.streak>=5){
+   g.target={x:p.x,y:first?.y??p.y,z:p.z};
+   g.lastValid=performance.now();
+   reason=g.practice?'Drag to aim · plant on the ring':first?'Check the floor before each tap':'Is the ring on the floor? Tap to plant'
+  }else reason='Hold steady over the floor'
+ }else g.streak=0;
+ g.last=p;
+ const disabled=!g.target;
+ if($('plant').disabled!==disabled)$('plant').disabled=disabled;
+ trailTip(reason)
+}
+$('plant').onclick=()=>{
+ const g=garden,p=g?.target;
+ if(!p||performance.now()-g.lastValid>250)return;
+ const prev=g.points.at(-1);
+ g.points.push({...p,length:prev?hypot(p.x-prev.x,p.z-prev.z):0,time:performance.now()});
+ refreshTrail(g)
+};
+$('undoPlant').onclick=()=>{if(garden){garden.points.pop();refreshTrail(garden)}};
+$('clearPlants').onclick=()=>{
+ const g=garden;if(!g)return;
+ if(performance.now()<g.clearUntil){g.points.length=0;refreshTrail(g);return}
+ g.clearUntil=performance.now()+2400;$('clearPlants').textContent='Confirm';
+ setTimeout(()=>{if(g===garden&&performance.now()>=g.clearUntil)$('clearPlants').textContent='Clear'},2450)
+};
+function practiceFrame(g,t){
+ if(g!==garden||!ready)return;
+ if(frameDue(t,profile.fps)){
+  move(min(.05,(t-lastTime)/1000));lastTime=t;
+  const w=canvas.width,h=canvas.height;
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  worldView(0,w,h,0,t,false);
+  // Same perspective as worldView, here with no lens shift or head roll.
+  const a=cos(yaw),b=sin(yaw),c=cos(pitch),d=sin(pitch);
+  const projection=[1.24*h/w,0,0,0,0,1.24,0,0,0,0,-1.002,-1,0,0,-.08008,0];
+  const view=[a,-b*d,-b*c,0,0,c,-d,0,b,a*d,a*c,0,
+   -px*a-pz*b,px*b*d-1.6*c-pz*a*d,px*b*c+1.6*d-pz*a*c,1];
+  const dist=-1.6*c/d;
+  const x=px+dist*b,z=pz-dist*a;
+  const free=observatory?hypot(x-1.36,z+2.83)>.94:hypot(x-3.1,z+6)>1.85;
+  trailCandidate(g,free&&d<-.25&&hypot(x,z)<4.1?{x,y:.008,z}:null,'Drag to aim at open ground nearby');
+  drawTrail(g,t,projection,view)
+ }
+ frameId=requestAnimationFrame(next=>practiceFrame(g,next))
+}
+function gardenFrame(g,t,frame){
+ if(g!==garden||!ready)return;
+ try{
+  gl.bindFramebuffer(gl.FRAMEBUFFER,g.layer.framebuffer);
+  gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const pose=frame.getViewerPose(g.space);
+  if(!pose||pose.emulatedPosition){
+   trailCandidate(g,null,'Tracking lost · stop and check the room')
+  }else{
+   const eye=pose.transform.position;
+   const hit=frame.getHitTestResults(g.source)[0]?.getPose(g.space);
+   const p=hit?.transform.position;
+   // Plane normals point along local Y. Only consider an upward-facing
+   // surface below the device. A low table can still pass this test.
+   if(!p||![p.x,p.y,p.z,hit.transform.matrix[5]].every(Number.isFinite)||hit.emulatedPosition)
+    trailCandidate(g,null,'Scan the floor slowly · look for texture');
+   else if(hit.transform.matrix[5]<.96||eye.y-p.y<.45)
+    trailCandidate(g,null,'Aim down at a level floor');
+   else if(hypot(p.x-eye.x,p.z-eye.z)>4)
+    trailCandidate(g,null,'Aim at a closer patch of floor');
+   else trailCandidate(g,p);
+   for(const v of pose.views){
+    const rect=g.layer.getViewport(v);
+    gl.viewport(rect.x,rect.y,rect.width,rect.height);
+    drawTrail(g,t,v.projectionMatrix,v.transform.inverse.matrix)
+   }
+  }
+  g.session.requestAnimationFrame((time,next)=>gardenFrame(g,time,next))
+ }catch(e){gardenError(e)}
+}
+function gardenError(e){
+ stop();
+ message('Garden trail needs AR','Open the HTTPS page in Chrome with AR permissions and surface hit testing. '+(e.message||'')+' You can also practice on a virtual floor.');
+ $('retryMotion').textContent='Preview trail';$('retryMotion').hidden=false
+}
+async function startGarden(token,practice){
+ const g=garden={points:[],practice};
+ $('viewer').classList.add('gardening');$('gardenUI').hidden=false;
+ $('gardenTitle').textContent=practice?'Trail preview':'Garden trail';
+ refreshTrail(g);reveal();
+ try{
+  if(practice){
+   prepareFlowers();dragY=-.69;updatePose();
+   frameId=requestAnimationFrame(t=>practiceFrame(g,t));return
+  }
+  if(!navigator.xr||!window.XRWebGLLayer)throw Error('WebXR is unavailable here.');
+  $('viewer').classList.add('xr');
+  trailTip('Starting handheld AR · keep your surroundings in view');
+  const session=await navigator.xr.requestSession('immersive-ar',{
+   requiredFeatures:['local','dom-overlay','hit-test'],domOverlay:{root:$('viewer')}
+  });
+  if(token!==serial){await session.end();return}
+  g.session=session;
+  session.addEventListener('end',()=>{if(g===garden){g.session=null;stop()}});
+  await gl.makeXRCompatible();if(g!==garden)return;
+  prepareFlowers();
+  g.layer=new XRWebGLLayer(session,gl,{alpha:true,depth:true,antialias:false,framebufferScaleFactor:profile.xrScale});
+  session.updateRenderState({baseLayer:g.layer});
+  const [space,viewer]=await Promise.all(['local','viewer'].map(name=>session.requestReferenceSpace(name)));
+  if(g!==garden)return;
+  g.space=space;
+  space.addEventListener('reset',()=>{
+   if(g!==garden)return;
+   g.points.length=0;refreshTrail(g);hint('Room reference changed · trail cleared',3200)
+  });
+  g.source=await session.requestHitTestSource({space:viewer,entityTypes:['plane']});
+  if(g!==garden){g.source?.cancel();return}
+  if(!g.source)throw Error('No plane hit test source.');
+  session.requestAnimationFrame((t,frame)=>gardenFrame(g,t,frame))
+ }catch(e){if(token===serial)gardenError(e)}
+}
+function finishGarden(){
+ const g=garden;garden=null;
+ try{g.source?.cancel()}catch{}
+ g.session?.end().catch(()=>{});
+ $('gardenUI').hidden=true;$('viewer').classList.remove('gardening','xr');
+ gl.clearColor(0,0,0,1)
+}
+
 // WebXR owns the rear camera and fuses its observations with inertial data.
 // The handheld AR view supplies a single metric pose. We render both eyes and
 // submit one opaque, lens-corrected image to the AR compositor.
@@ -1084,7 +1408,7 @@ function trackRoom(r,frame,t){
  yaw=uprightHeading(m)-angle;
  pitch=atan2(-m[9],hypot(m[8],m[10]));
  roll=atan2(m[1],m[5]);
- trackingStatus(hypot(px,pz)>1.5?'Beyond 1.5 m · stop and check your surroundings':'');
+ trackingStatus(prefs.radiusReminder&&hypot(px,pz)>1.5?'Beyond 1.5 m · stop and check your surroundings':'');
  return true
 }
 function xrFrame(r,t,frame){
@@ -1108,6 +1432,7 @@ function roomError(e){
  stop();
  const explanation=e.name==='NotAllowedError'?'Allow augmented reality access in site settings and try again.':
   'Open the HTTPS page directly in Chrome on an AR-capable Android phone with Google Play Services for AR. Enable auto-rotate and hold the phone sideways. '+(e.message||'');
+ $('retryMotion').textContent='Try Motion only';
  message('Room tracking unavailable',explanation+' Motion only can still run without positional tracking.');
  $('retryMotion').hidden=false
 }
@@ -1141,8 +1466,13 @@ async function startRoom(token){
 }
 $('viewer').addEventListener('beforexrselect',e=>e.preventDefault());
 $('viewer').addEventListener('pointerdown',()=>{if(room)reveal()});
-$('retryMotion').onclick=()=>{$('error').close();$('world').click();start('world')};
+$('retryMotion').onclick=()=>{
+ $('error').close();
+ if(selected==='garden'){start('practice');return}
+ $('world').click();start('world')
+};
 function stop(){
+ if(garden)finishGarden();
  const r=room;room=null;
  if(r){
   r.anchor?.delete();r.session?.end().catch(()=>{});
@@ -1185,6 +1515,7 @@ async function start(which){
  $('home').hidden=true;$('viewer').hidden=false;$('center').hidden=mode==='camera';
  document.body.classList.add('running');
  reveal();resize();keepAwake();
+ if(which==='garden'||which==='practice'){startGarden(token,which==='practice');return}
  if(which==='room'){startRoom(token);return}
  if(which!=='preview'){
   if(which==='world'||prefs.stats)sensors(token);
@@ -1213,10 +1544,16 @@ async function start(which){
  }else hint('Drag to look around · WASD or arrows to move');
  frameId=requestAnimationFrame(loop)
 }
-for(const id of ['room','camera','world'])$(id).onclick=()=>{
- selected=id;for(const m of ['room','world','camera'])$(m).setAttribute('aria-pressed',String(m===id))
+const modes=['room','camera','world','garden'];
+for(const id of modes)$(id).onclick=()=>{
+ selected=id;for(const m of modes)$(m).setAttribute('aria-pressed',String(m===id));
+ const ar=id==='garden';
+ $('place').disabled=ar||id==='camera';
+ $('start').querySelector('span').textContent=ar?'Start handheld AR':'Start VR';
+ $('start').querySelector('svg').style.display=ar?'none':'';
+ $('preview').querySelector('span').textContent=ar?'Preview trail':'Preview world'
 };
-$('start').onclick=()=>start(selected);$('preview').onclick=()=>start('preview');
+$('start').onclick=()=>start(selected);$('preview').onclick=()=>start(selected==='garden'?'practice':'preview');
 $('exit').onclick=stop;$('center').onclick=()=>{resetPose();hint('View reset',1400)};
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen().catch(()=>{}):fullscreen(serial);
 document.onvisibilitychange=()=>{
